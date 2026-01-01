@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Stack | 2026 Professional Experience</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="solar.css" />
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="preloader-content">
+      <h2 class="preloader-greeting">Happy New Year From <span class="highlight">DSA</span></h2>
+      <p class="preloader-tagline">Design • Develop • Deliver</p>
+      <div class="loader-line-container">
+        <div class="loader-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mouse-follower"></div>
+  <nav>
+    <div style="font-weight: 900">DESIGN STACK <span id="nav-year">2026</span></div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <!-- <button id="theme-toggle" class="theme-btn">
+        <span class="theme-dot"></span>
+        <span class="theme-text">SWITCH THEME</span>
+      </button> -->
+      <div style="opacity: 0.5">ACADEMY & AGENCY</div>
+    </div>
+  </nav>
+
+  <div class="theme-transition-overlay"></div>
+  <canvas id="webgl-canvas"></canvas>
+
+
+  <section class="section" id="hero">
+    <div class="content-wrap">
+      <h1 class="split-text">
+        Wondering<br /><span style="color: var(--primary)">What to <br>Learn ?</span>
+      </h1>
+      <p class="fade-up">
+        Begin your journey from curiosity to creation. Learn Web Development, UI/UX, and Graphic Design — guided
+        step-by-step, from zero to launch-ready.
+      </p>
+    </div>
+  </section>
+
+
+  <section class="section" id="academy">
+    <div class="academy-grid">
+      <div class="content-wrap2">
+        <p id="academy-motion-text">
+          Design Stack Academy crafts careers, not just code.
+          Master the 2026 digital ecosystem—from UI/UX to high-performance web architecture.
+          Learn through hands-on projects built by industry veterans.
+          From concept to production, your professional journey starts here.
+        </p>
+        <div class="academy-signature">-team DSA</div>
+        <div style="margin-top: 2rem">
+          <span class="physics-box" style="position: static; display: inline-block">JOIN WITH US</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horizontal Scroll Section -->
+  <div class="horizontal-scroll-container">
+    <div class="horizontal-scroll-wrap">
+      <section class="scroll-panel">
+        <div class="content-wrap">
+          <h2 class="section-title">OUR CRAFT</h2>
+          <p>Scroll to explore how we elevate your digital presence.</p>
+        </div>
+      </section>
+      <section class="scroll-panel">
+        <div class="card-grid">
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/ui_ux.png" alt="UI/UX">
+            </div>
+            <div class="card-num">01</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" />
+              </svg>
+            </div>
+            <h3>UI/UX DESIGN</h3>
+            <p>Crafting intuitive and immersive digital journeys.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/web_dev.png" alt="WEB DEV">
+            </div>
+            <div class="card-num">02</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+              </svg>
+            </div>
+            <h3>WEB DEV</h3>
+            <p>Building scalable and high-performance systems.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/motion.png" alt="MOTION">
+            </div>
+            <div class="card-num">03</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z" />
+              </svg>
+            </div>
+            <h3>MOTION</h3>
+            <p>Bringing brands to life with dynamic animations.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/strategy.png" alt="STRATEGY">
+            </div>
+            <div class="card-num">04</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+              </svg>
+            </div>
+            <h3>STRATEGY</h3>
+            <p>Defining the path to market leadership.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/branding.png" alt="BRANDING">
+            </div>
+            <div class="card-num">05</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+            <h3>BRANDING</h3>
+            <p>Creating iconic identities that resonate.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/academy.jpg" alt="ACADEMY">
+            </div>
+            <div class="card-num">06</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+              </svg>
+            </div>
+            <h3>ACADEMY</h3>
+            <p>Mentoring the next generation of creative pros.</p>
+          </div>
+          <div class="glass-card">
+            <div class="card-img">
+              <img src="assets/growth.jpg" alt="GROWTH">
+            </div>
+            <div class="card-num">07</div>
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2L1 21h22L12 2zm0 3.45L20.15 19H3.85L12 5.45z" />
+              </svg>
+            </div>
+            <h3>GROWTH</h3>
+            <p>Scaling your impact with data-driven design.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section" id="interactive-skills">
+    <div id="physics-scene">
+      <div class="physics-box" data-skill="UI/UX">HIGH-FIDELITY UX</div>
+      <div class="physics-box" data-skill="CODE">WEB ARCHITECTURE</div>
+      <div class="physics-box" data-skill="3D">R3F & THREE.JS</div>
+      <div class="physics-box" data-skill="GSAP">GSAP ANIMATION</div>
+      <div class="physics-box" data-skill="DESIGN">MOTION GRAPHICS</div>
+    </div>
+    <div class="content-wrap" style="margin-left: auto; text-align: right">
+      <h1 class="split-text">INTERACT<br />WITH SKILLS</h1>
+      <p class="fade-up" style="margin-left: auto">
+        Our curriculum is fluid. Built on the latest industry standards and
+        professional feedback.
+      </p>
+    </div>
+  </section>
+
+  <!-- Solar System Section -->
+  <section class="section" id="solar-system">
+    <div id="solar-canvas-container"></div>
+    <div class="content-wrap" style="pointer-events: none; z-index: 10;">
+      <h1 class="split-text">EXPLORE<br /><span style="color: var(--primary)">DSA SYSTEM</span></h1>
+      <p class="fade-up">
+        Navigate the tech stack. Click on a node to focus and explore its details.
+        Scroll to zoom.
+      </p>
+    </div>
+    <div class="planet-info" id="planet-info">
+      <h2 id="planet-name">EARTH</h2>
+      <p id="planet-desc">The blue marble.</p>
+      <button id="close-planet">RETURN TO ORBIT</button>
+    </div>
+  </section>
+
+  <section class="section" id="mission">
+    <div class="content-wrap">
+      <h1 class="split-text">
+        CELEBRATING<br /><span style="color: var(--accent)">VISION 2026</span>
+      </h1>
+      <p class="fade-up">
+        This year, we focus on the intersection of AI, 3D, and Human Experience.
+        The stack is evolving. Are you?
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="cta-section">
+    <div class="content-wrap">
+      <h2 class="section-title">READY TO SCALE?</h2>
+      <p class="text-white">The next era of digital excellence starts here. Bridge the gap between vision and production
+        with Design Stack.
+      </p>
+
+      <div class="magnetic-wrap">
+        <button id="cta-button" class="magnetic-btn">
+          <span class="btn-text">START YOUR JOURNEY</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">DESIGN STACK </div>
+      <div class="footer-tagline">DESIGN. DEVELOP. DELIVER.</div>
+      <p class="footer-copy">
+        Architects of the digital frontier. Bridging the gap between imagination
+        and reality in the 2026 digital ecosystem.
+      </p>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 DESIGN STACK ACADEMY & AGENCY. ALL RIGHTS RESERVED.</div>
+      <div>STAY CREATIVE // STAY STACKED</div>
+    </div>
+  </footer>
+
+  <!-- Interaction Hint Popup -->
+  <div class="interaction-hint">
+    <div class="hint-icon">
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zM11 7h2v6h-2zm0 8h2v2h-2z" />
+      </svg>
+    </div>
+    <span>Try dragging the skill badges!</span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+/* Solar System Section */
+#solar-system {
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+    width: 100%;
+}
+
+#solar-canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* We need pointer events on canvas for raycasting */
+#webgl-canvas {
+    pointer-events: auto !important;
+}
+
+/* Planet Info Panel - Styled for Premium Look */
+.planet-info {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    /* More spacing from edge */
+    transform: translateY(-50%) translateX(50px);
+    width: 350px;
+    background: rgba(10, 10, 10, 0.7);
+    /* Darker, more contrast */
+    backdrop-filter: blur(30px);
+    /* Stronger blur */
+    -webkit-backdrop-filter: blur(30px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    color: #fff;
+    z-index: 100;
+    /* Ensure it's above everything */
+    opacity: 0;
+    display: none;
+    transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.planet-info.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+.planet-info h2 {
+    font-family: 'Funnel Display', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    margin: 0 0 15px;
+    background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.planet-info p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+#close-planet {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+#close-planet:hover {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 20px var(--primary);
+}
+
+/* --- FOCUS MODE: HIDE EVERYTHING ELSE --- */
+body.planet-focused {
+    overflow: hidden;
+    /* Disable scrolling */
+}
+
+/* Hide Nav */
+body.planet-focused nav {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Hide Solar System Title Overlay */
+body.planet-focused #solar-system .content-wrap {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Hide other sections if visible */
+body.planet-focused .section:not(#solar-system) {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Hide Mouse Follower */
+body.planet-focused .mouse-follower {
+    opacity: 0 !important;
+}
+
+/* Hide Interaction Hints */
+body.planet-focused .interaction-hint,
+body.planet-focused .header-blur,
+body.planet-focused .theme-btn {
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
